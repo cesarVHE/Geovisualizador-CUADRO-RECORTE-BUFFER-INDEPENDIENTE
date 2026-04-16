@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geovisualizador de Áreas de Interés</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+    <header>
+        <h1>Geovisualizador de Áreas de Interés</h1>
+    </header>
+    <div class="container">
+        <div id="sidebar">
+            <div class="control-group">
+                <h3>1. Definir Área de Interés</h3>
+                <label for="latMin">Latitud Mínima:</label>
+                <input type="number" id="latMin" value="19.3">
+                <label for="latMax">Latitud Máxima:</label>
+                <input type="number" id="latMax" value="19.5">
+                <label for="lonMin">Longitud Mínima:</label>
+                <input type="number" id="lonMin" value="-99.3">
+                <label for="lonMax">Longitud Máxima:</label>
+                <input type="number" id="lonMax" value="-99.0">
+                <button id="drawRectangle">Dibujar Área</button>
+                <button id="saveKmlBtn">Guardar Área KML</button>
+            </div>
+
+            <div class="control-group">
+                <h3>2. Recorte de Capas</h3>
+                <p>Recorta las capas base a tu área de interés.</p>
+                <button id="performClip">Realizar Recorte</button>
+                <h4>Capas Recortadas:</h4>
+                <div id="clippedLayersControl">
+                    </div>
+            </div>
+            
+            <div class="control-group">
+                <h3>3. Geoprocesamiento (Buffer)</h3>
+                <p>Aplica buffers y exporta de forma individual.</p>
+            </div>
+
+            <div class="control-group">
+                <h3>4. Limpiar Mapa</h3>
+                <button id="clearMap" class="button-red">Limpiar Todo</button>
+            </div>
+        </div>
+        <div id="map"></div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/@turf/turf@6/turf.min.js"></script>
+    <script src="index.js"></script>
+</body>
+</html>
