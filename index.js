@@ -15,9 +15,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     map = L.map("map").setView([24.1, -102], 6);
 
-    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-    }).addTo(map);
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+    attribution: '&copy; OpenStreetMap contributors'
+}).addTo(map)
 
     const drawnItemsGroup = new L.FeatureGroup().addTo(map);
     const clippedLayersGroup = new L.FeatureGroup().addTo(map);
